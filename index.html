@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SOURCING TOOLS ORGANIK</title>
+  <style>
+    :root{
+      --bg:#f5f7fb; --card:#ffffff; --text:#0f172a; --muted:#6b7280;
+      --green:#16a34a; --green-700:#15803d; --border:#e5e7eb; --shadow:0 10px 25px rgba(2,6,23,.08);
+    }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,"Noto Sans","Apple Color Emoji","Segoe UI Emoji";color:var(--text)}
+    .wrap{max-width:860px;margin:48px auto;padding:0 16px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:28px}
+    h1{margin:0 0 8px;font-size:28px;letter-spacing:.3px;text-align:center}
+    .tag{display:block;text-align:center;color:var(--muted);font-size:14px;margin-bottom:22px}
+    label{display:block;font-weight:600;margin:16px 0 6px}
+    input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:#fff;font-size:14px;outline:none}
+    select{appearance:none;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%236b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>');background-repeat:no-repeat;background-position:right 12px center;padding-right:42px}
+    .row{display:grid;grid-template-columns:1fr;gap:14px}
+    @media (min-width:720px){.row{grid-template-columns:1fr 1fr}}
+    .actions{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+    .btn{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:700;transition:.2s}
+    .btn-primary{background:var(--green);color:#fff}
+    .btn-primary:hover{background:var(--green-700)}
+    .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+    .help{font-size:12px;color:var(--muted)}
+    .out{margin-top:20px}
+    textarea{height:120px;resize:vertical}
+    .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .link{display:inline-block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>SOURCING TOOLS ORGANIK</h1>
+      <span class="tag">Sourcing Boolean Tools System (versi statis untuk GitHub Pages)</span>
+
+      <div>
+        <label for="keyword">Keyword / Jabatan</label>
+        <input id="keyword" type="text" placeholder="Contoh: Finance Officer, Accounting Manager" />
+        <div class="help">Tips: pisahkan sinonim dengan koma untuk OR otomatis.</div>
+
+        <label for="lokasi">Lokasi</label>
+        <input id="lokasi" type="text" placeholder="Contoh: Jakarta" />
+
+        <div class="row">
+          <div>
+            <label for="industri">Industri</label>
+            <select id="industri">
+              <option value="">-- Pilih Industri --</option>
+              <option>Teknologi</option>
+              <option>Keuangan</option>
+              <option>Manufaktur</option>
+              <option>Kesehatan</option>
+              <option>Pendidikan</option>
+              <option>Ritel</option>
+              <option>Logistik</option>
+              <option>Telekomunikasi</option>
+              <option>Konsultan</option>
+            </select>
+          </div>
+          <div>
+            <label for="exp">Tingkat Pengalaman</label>
+            <select id="exp">
+              <option value="">-- Pilih Tingkat Pengalaman --</option>
+              <option value="intern">Intern / Magang</option>
+              <option value="junior">Junior / Entry</option>
+              <option value="middle">Middle / Associate</option>
+              <option value="senior">Senior / Specialist</option>
+              <option value="lead">Manager / Lead</option>
+              <option value="director">Director</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="company">Perusahaan</label>
+        <input id="company" type="text" placeholder="Contoh: Google, Tokopedia" />
+
+        <div class="actions">
+          <button id="run" class="btn btn-primary">Yuk Mulai Sourcing</button>
+          <button id="copy" class="btn btn-ghost">Copy Query</button>
+        </div>
+
+        <div class="out">
+          <label for="hasil">Hasil Boolean / X-Ray</label>
+          <textarea id="hasil" readonly placeholder="Query akan muncul di sini..."></textarea>
+          <div class="links">
+            <a id="gLink" class="link" href="#" target="_blank" rel="noopener">Buka di Google</a>
+            <a id="ddgLink" class="link" href="#" target="_blank" rel="noopener">Buka di DuckDuckGo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  function csvToOr(val){
+    if(!val) return '';
+    const parts = val.split(',').map(s=>s.trim()).filter(Boolean);
+    if(parts.length===0) return '';
+    if(parts.length===1) return `"${parts[0]}"`;
+    return '(' + parts.map(p=>`"${p}"`).join(' OR ') + ')';
+  }
+
+  function expSynonym(code){
+    switch(code){
+      case 'intern': return '(intern OR magang)';
+      case 'junior': return '(junior OR "entry level" OR entry)';
+      case 'middle': return '(middle OR associate OR intermediate)';
+      case 'senior': return '(senior OR specialist OR expert)';
+      case 'lead': return '(lead OR manager OR head)';
+      case 'director': return '(director OR "head of" OR principal)';
+      default: return '';
+    }
+  }
+
+  function buildQuery(){
+    const keyword = document.getElementById('keyword').value.trim();
+    const lokasi  = document.getElementById('lokasi').value.trim();
+    const industri= document.getElementById('industri').value.trim();
+    const exp     = document.getElementById('exp').value;
+    const company = document.getElementById('company').value.trim();
+
+    const parts = [
+      'site:linkedin.com/in',
+      csvToOr(keyword),
+      lokasi? `"${lokasi}"` : '',
+      industri? `"${industri}"` : '',
+      expSynonym(exp),
+      csvToOr(company)
+    ].filter(Boolean);
+
+    const q = parts.join(' ');
+    const encoded = encodeURIComponent(q);
+
+    document.getElementById('hasil').value = q;
+    document.getElementById('gLink').href = `https://www.google.com/search?q=${encoded}`;
+    document.getElementById('ddgLink').href = `https://duckduckgo.com/?q=${encoded}`;
+  }
+
+  document.getElementById('run').addEventListener('click', buildQuery);
+  document.getElementById('copy').addEventListener('click', async ()=>{
+    const t = document.getElementById('hasil');
+    if(!t.value){ buildQuery(); }
+    try{ await navigator.clipboard.writeText(document.getElementById('hasil').value); 
+      document.getElementById('copy').textContent='Tersalin!';
+      setTimeout(()=>document.getElementById('copy').textContent='Copy Query',1200);
+    }catch(e){ alert('Gagal menyalin. Salin manual dari kotak hasil.'); }
+  });
+</script>
+</body>
+</html>
