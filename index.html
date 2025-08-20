@@ -6,90 +6,220 @@
   <title>SOURCING TOOLS ORGANIK</title>
   <style>
     :root{
-      --bg:#f5f7fb; --card:#ffffff; --text:#0f172a; --muted:#6b7280;
+      --bg:#eef3f8; --card:#ffffff; --text:#0f172a; --muted:#6b7280;
       --green:#16a34a; --green-700:#15803d; --border:#e5e7eb; --shadow:0 10px 25px rgba(2,6,23,.08);
+      --blue:#0b5fa8;
     }
-    *{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,"Noto Sans","Apple Color Emoji","Segoe UI Emoji";color:var(--text)}
-    .wrap{max-width:860px;margin:48px auto;padding:0 16px}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:28px}
-    h1{margin:0 0 8px;font-size:28px;letter-spacing:.3px;text-align:center}
-    .tag{display:block;text-align:center;color:var(--muted);font-size:14px;margin-bottom:22px}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,"Noto Sans";color:var(--text)}
+    .wrap{max-width:760px;margin:56px auto;padding:0 16px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:26px}
+    h1{margin:0 0 6px;font-size:28px;letter-spacing:.3px;color:var(--blue);text-align:center}
+    .tag{display:block;text-align:center;color:var(--muted);font-size:14px;margin-bottom:18px}
     label{display:block;font-weight:600;margin:16px 0 6px}
-    input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:#fff;font-size:14px;outline:none}
-    select{appearance:none;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%236b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>');background-repeat:no-repeat;background-position:right 12px center;padding-right:42px}
+    input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:14px;outline:none}
     .row{display:grid;grid-template-columns:1fr;gap:14px}
     @media (min-width:720px){.row{grid-template-columns:1fr 1fr}}
-    .actions{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
-    .btn{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:700;transition:.2s}
+    .actions{margin-top:18px}
+    .btn{cursor:pointer;border:0;border-radius:8px;padding:12px 16px;font-weight:700;transition:.2s;width:100%}
     .btn-primary{background:var(--green);color:#fff}
     .btn-primary:hover{background:var(--green-700)}
-    .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
     .help{font-size:12px;color:var(--muted)}
-    .out{margin-top:20px}
-    textarea{height:120px;resize:vertical}
-    .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-    .link{display:inline-block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);font-weight:600}
+    .searchable-select { position: relative; margin-bottom:12px; }
+    .searchable-select input { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; margin-bottom:8px; font-size:14px; }
+    .searchable-select select { width:100%; height:160px; overflow-y:auto; }
+    #companyTags { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+    .tag-chip { background:var(--green); color:#fff; padding:6px 10px; border-radius:16px; font-size:13px; display:flex; align-items:center; gap:6px; }
+    .tag-chip button { background:none; border:none; color:#fff; cursor:pointer; font-weight:bold; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="card">
       <h1>SOURCING TOOLS ORGANIK</h1>
-      <span class="tag">Sourcing Boolean Tools System (versi statis untuk GitHub Pages)</span>
+      <span class="tag">Sourcing Boolean Tools System</span>
 
       <div>
         <label for="keyword">Keyword / Jabatan</label>
-        <input id="keyword" type="text" placeholder="Contoh: Finance Officer, Accounting Manager" />
-        <div class="help">Tips: pisahkan sinonim dengan koma untuk OR otomatis.</div>
+        <input id="keyword" type="text" placeholder="Contoh: Finance Officer" />
 
         <label for="lokasi">Lokasi</label>
         <input id="lokasi" type="text" placeholder="Contoh: Jakarta" />
 
-        <div class="row">
-          <div>
-            <label for="industri">Industri</label>
-            <select id="industri">
-              <option value="">-- Pilih Industri --</option>
-              <option>Teknologi</option>
-              <option>Keuangan</option>
-              <option>Manufaktur</option>
-              <option>Kesehatan</option>
-              <option>Pendidikan</option>
-              <option>Ritel</option>
-              <option>Logistik</option>
-              <option>Telekomunikasi</option>
-              <option>Konsultan</option>
-            </select>
-          </div>
-          <div>
-            <label for="exp">Tingkat Pengalaman</label>
-            <select id="exp">
-              <option value="">-- Pilih Tingkat Pengalaman --</option>
-              <option value="intern">Intern / Magang</option>
-              <option value="junior">Junior / Entry</option>
-              <option value="middle">Middle / Associate</option>
-              <option value="senior">Senior / Specialist</option>
-              <option value="lead">Manager / Lead</option>
-              <option value="director">Director</option>
-            </select>
-          </div>
+        <label for="industri">Industri (LinkedIn)</label>
+        <div class="searchable-select">
+          <input type="text" id="searchIndustri" placeholder="Cari industri..." />
+          <select id="industri" size="8">
+            <option value="">-- Pilih Industri --</option>
+            <option>Human Resources</option>
+            <option>Outsourcing</option>
+            <option>Contact Center</option>
+            <option>Information Technology & Services</option>
+            <option>Banking</option>
+            <option>Financial Services</option>
+            <option>Telecommunications</option>
+            <option>Marketing & Advertising</option>
+            <option>Management Consulting</option>
+            <option>Hospital & Health Care</option>
+            <option>Retail</option>
+            <!-- Sisanya -->
+            <option>Accounting</option>
+            <option>Airlines/Aviation</option>
+            <option>Alternative Dispute Resolution</option>
+            <option>Alternative Medicine</option>
+            <option>Animation</option>
+            <option>Apparel & Fashion</option>
+            <option>Architecture & Planning</option>
+            <option>Arts & Crafts</option>
+            <option>Automotive</option>
+            <option>Aviation & Aerospace</option>
+            <option>Biotechnology</option>
+            <option>Broadcast Media</option>
+            <option>Building Materials</option>
+            <option>Business Supplies & Equipment</option>
+            <option>Capital Markets</option>
+            <option>Chemicals</option>
+            <option>Civic & Social Organization</option>
+            <option>Civil Engineering</option>
+            <option>Commercial Real Estate</option>
+            <option>Computer & Network Security</option>
+            <option>Computer Games</option>
+            <option>Computer Hardware</option>
+            <option>Computer Networking</option>
+            <option>Computer Software</option>
+            <option>Construction</option>
+            <option>Consumer Electronics</option>
+            <option>Consumer Goods</option>
+            <option>Consumer Services</option>
+            <option>Cosmetics</option>
+            <option>Defense & Space</option>
+            <option>Design</option>
+            <option>Education Management</option>
+            <option>E-Learning</option>
+            <option>Electrical/Electronic Manufacturing</option>
+            <option>Entertainment</option>
+            <option>Environmental Services</option>
+            <option>Events Services</option>
+            <option>Executive Office</option>
+            <option>Facilities Services</option>
+            <option>Farming</option>
+            <option>Fine Art</option>
+            <option>Fishery</option>
+            <option>Food & Beverages</option>
+            <option>Food Production</option>
+            <option>Fund-Raising</option>
+            <option>Furniture</option>
+            <option>Gambling & Casinos</option>
+            <option>Glass, Ceramics & Concrete</option>
+            <option>Government Administration</option>
+            <option>Government Relations</option>
+            <option>Graphic Design</option>
+            <option>Health, Wellness & Fitness</option>
+            <option>Higher Education</option>
+            <option>Hospitality</option>
+            <option>Import & Export</option>
+            <option>Individual & Family Services</option>
+            <option>Industrial Automation</option>
+            <option>Information Services</option>
+            <option>Insurance</option>
+            <option>International Affairs</option>
+            <option>International Trade & Development</option>
+            <option>Internet</option>
+            <option>Investment Banking</option>
+            <option>Investment Management</option>
+            <option>Judiciary</option>
+            <option>Law Enforcement</option>
+            <option>Law Practice</option>
+            <option>Legal Services</option>
+            <option>Legislative Office</option>
+            <option>Leisure, Travel & Tourism</option>
+            <option>Libraries</option>
+            <option>Logistics & Supply Chain</option>
+            <option>Luxury Goods & Jewelry</option>
+            <option>Machinery</option>
+            <option>Maritime</option>
+            <option>Market Research</option>
+            <option>Mechanical or Industrial Engineering</option>
+            <option>Media Production</option>
+            <option>Medical Devices</option>
+            <option>Medical Practice</option>
+            <option>Mental Health Care</option>
+            <option>Military</option>
+            <option>Mining & Metals</option>
+            <option>Motion Pictures & Film</option>
+            <option>Museums & Institutions</option>
+            <option>Music</option>
+            <option>Nanotechnology</option>
+            <option>Newspapers</option>
+            <option>Non-profit Organization Management</option>
+            <option>Oil & Energy</option>
+            <option>Online Publishing</option>
+            <option>Outsourcing/Offshoring</option>
+            <option>Package/Freight Delivery</option>
+            <option>Packaging & Containers</option>
+            <option>Paper & Forest Products</option>
+            <option>Performing Arts</option>
+            <option>Pharmaceuticals</option>
+            <option>Philanthropy</option>
+            <option>Photography</option>
+            <option>Plastics</option>
+            <option>Political Organization</option>
+            <option>Primary/Secondary Education</option>
+            <option>Printing</option>
+            <option>Professional Training & Coaching</option>
+            <option>Program Development</option>
+            <option>Public Policy</option>
+            <option>Public Relations & Communications</option>
+            <option>Public Safety</option>
+            <option>Publishing</option>
+            <option>Real Estate</option>
+            <option>Recreational Facilities & Services</option>
+            <option>Religious Institutions</option>
+            <option>Renewables & Environment</option>
+            <option>Research</option>
+            <option>Restaurants</option>
+            <option>Security & Investigations</option>
+            <option>Semiconductors</option>
+            <option>Shipbuilding</option>
+            <option>Sporting Goods</option>
+            <option>Sports</option>
+            <option>Staffing & Recruiting</option>
+            <option>Supermarkets</option>
+            <option>Textiles</option>
+            <option>Think Tanks</option>
+            <option>Tobacco</option>
+            <option>Translation & Localization</option>
+            <option>Transportation/Trucking/Railroad</option>
+            <option>Utilities</option>
+            <option>Venture Capital & Private Equity</option>
+            <option>Veterinary</option>
+            <option>Warehousing</option>
+            <option>Wholesale</option>
+            <option>Wine & Spirits</option>
+            <option>Wireless</option>
+            <option>Writing & Editing</option>
+          </select>
+        </div>
+
+        <label for="exp">Tingkat Pengalaman</label>
+        <div class="searchable-select">
+          <input type="text" id="searchExp" placeholder="Cari tingkat pengalaman..." />
+          <select id="exp" size="6">
+            <option value="">-- Pilih Tingkat Pengalaman --</option>
+            <option value="intern">Intern / Magang</option>
+            <option value="junior">Junior / Entry</option>
+            <option value="middle">Middle / Associate</option>
+            <option value="senior">Senior / Specialist</option>
+            <option value="lead">Manager / Lead</option>
+            <option value="director">Director</option>
+          </select>
         </div>
 
         <label for="company">Perusahaan</label>
-        <input id="company" type="text" placeholder="Contoh: Google, Tokopedia" />
+        <input type="text" id="companyInput" placeholder="Ketik perusahaan lalu tekan Enter..." />
+        <div id="companyTags"></div>
 
         <div class="actions">
           <button id="run" class="btn btn-primary">Yuk Mulai Sourcing</button>
-          <button id="copy" class="btn btn-ghost">Copy Query</button>
-        </div>
-
-        <div class="out">
-          <label for="hasil">Hasil Boolean / X-Ray</label>
-          <textarea id="hasil" readonly placeholder="Query akan muncul di sini..."></textarea>
-          <div class="links">
-            <a id="gLink" class="link" href="#" target="_blank" rel="noopener">Buka di Google</a>
-            <a id="ddgLink" class="link" href="#" target="_blank" rel="noopener">Buka di DuckDuckGo</a>
-          </div>
         </div>
       </div>
     </div>
@@ -103,52 +233,75 @@
     if(parts.length===1) return `"${parts[0]}"`;
     return '(' + parts.map(p=>`"${p}"`).join(' OR ') + ')';
   }
-
   function expSynonym(code){
     switch(code){
       case 'intern': return '(intern OR magang)';
-      case 'junior': return '(junior OR "entry level" OR entry)';
+      case 'junior': return '(junior OR \"entry level\" OR entry)';
       case 'middle': return '(middle OR associate OR intermediate)';
       case 'senior': return '(senior OR specialist OR expert)';
       case 'lead': return '(lead OR manager OR head)';
-      case 'director': return '(director OR "head of" OR principal)';
+      case 'director': return '(director OR \"head of\" OR principal)';
       default: return '';
     }
   }
-
-  function buildQuery(){
+  let companies = [];
+  function renderCompanies(){
+    const container = document.getElementById('companyTags');
+    container.innerHTML = '';
+    companies.forEach((c, idx)=>{
+      const chip = document.createElement('div');
+      chip.className = 'tag-chip';
+      chip.innerHTML = `${c} <button onclick="removeCompany(${idx})">×</button>`;
+      container.appendChild(chip);
+    });
+  }
+  function removeCompany(i){
+    companies.splice(i,1);
+    renderCompanies();
+  }
+  document.getElementById('companyInput').addEventListener('keydown', function(e){
+    if(e.key==='Enter'){
+      e.preventDefault();
+      const val = this.value.trim();
+      if(val && !companies.includes(val)){
+        companies.push(val);
+        renderCompanies();
+      }
+      this.value='';
+    }
+  });
+  function buildKeywords(){
     const keyword = document.getElementById('keyword').value.trim();
     const lokasi  = document.getElementById('lokasi').value.trim();
     const industri= document.getElementById('industri').value.trim();
     const exp     = document.getElementById('exp').value;
-    const company = document.getElementById('company').value.trim();
+    const parts = [csvToOr(keyword), csvToOr(companies.join(',')), lokasi?`\"${lokasi}\"`:'' , industri?`\"${industri}\"`:'' , expSynonym(exp)].filter(Boolean);
+    return parts.join(' ');
+  }
+  function toLinkedInSearch(q){
+    const base = 'https://www.linkedin.com/search/results/people/?keywords=';
+    return base + encodeURIComponent(q) + '&origin=GLOBAL_SEARCH_HEADER';
+  }
+  document.getElementById('run').addEventListener('click', ()=>{
+    const q = buildKeywords();
+    const url = toLinkedInSearch(q || '');
+    window.open(url, '_blank');
+  });
 
-    const parts = [
-      'site:linkedin.com/in',
-      csvToOr(keyword),
-      lokasi? `"${lokasi}"` : '',
-      industri? `"${industri}"` : '',
-      expSynonym(exp),
-      csvToOr(company)
-    ].filter(Boolean);
-
-    const q = parts.join(' ');
-    const encoded = encodeURIComponent(q);
-
-    document.getElementById('hasil').value = q;
-    document.getElementById('gLink').href = `https://www.google.com/search?q=${encoded}`;
-    document.getElementById('ddgLink').href = `https://duckduckgo.com/?q=${encoded}`;
+  // Search filter function
+  function makeSearchable(inputId, selectId){
+    document.getElementById(inputId).addEventListener('keyup', function(){
+      let filter = this.value.toLowerCase();
+      let options = document.getElementById(selectId).options;
+      for (let i = 0; i < options.length; i++) {
+        let txt = options[i].text.toLowerCase();
+        options[i].style.display = txt.includes(filter) ? '' : 'none';
+      }
+    });
   }
 
-  document.getElementById('run').addEventListener('click', buildQuery);
-  document.getElementById('copy').addEventListener('click', async ()=>{
-    const t = document.getElementById('hasil');
-    if(!t.value){ buildQuery(); }
-    try{ await navigator.clipboard.writeText(document.getElementById('hasil').value); 
-      document.getElementById('copy').textContent='Tersalin!';
-      setTimeout(()=>document.getElementById('copy').textContent='Copy Query',1200);
-    }catch(e){ alert('Gagal menyalin. Salin manual dari kotak hasil.'); }
-  });
+  makeSearchable('searchIndustri','industri');
+  makeSearchable('searchExp','exp');
 </script>
 </body>
 </html>
